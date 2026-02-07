@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day Diya 🌹❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ff69b4 50%, #ff1493 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.letter-mode {
+            overflow-y: auto;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0ec 100%);
+        }
+
+        /* Floating elements */
+        .floating-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Heading */
+        .heading {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            min-height: 60px;
+        }
+
+        .heading.typing {
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid #fff;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Question section */
+        .question-section {
+            animation: fadeInUp 0.8s ease;
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ff6b6b, #ff4444);
+            color: white;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+
+        /* Reaction section */
+        .reaction-section {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .reaction-section.active {
+            display: block;
+        }
+
+        .reaction-text {
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 30px 0;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            animation: heartBeat 0.6s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Heart burst animation */
+        .heart-burst {
+            position: absolute;
+            pointer-events: none;
+            font-size: 2rem;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Love letter section */
+        .letter-section {
+            display: none;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .letter-heading {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            color: #ff1493;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-content {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .letter-line {
+            animation: typeIn 0.05s steps(1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes typeIn {
+            to { opacity: 1; }
+        }
+
+        .letter-signature {
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+            color: #ff1493;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* Music control */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .music-btn.playing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3); }
+            50% { box-shadow: 0 4px 25px rgba(255, 20, 147, 0.6); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .heading {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .question {
+                font-size: 1.4rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+
+            .letter-content {
+                font-size: 1rem;
+            }
+
+            .letter-heading {
+                font-size: 1.5rem;
+            }
+
+            .floating-emoji {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Glow effect */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                         0 0 20px rgba(255, 20, 147, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-container" id="floatingContainer"></div>
+
+    <div class="container" id="mainContainer">
+        <!-- Intro Section -->
+        <div id="introSection">
+            <h1 class="heading typing" id="mainHeading"></h1>
+            <p class="subtitle" id="subtitle" style="display: none;">Let's answer some questions…</p>
+        </div>
+
+        <!-- Question Sections -->
+        <div class="question-section" id="question1">
+            <p class="question">Do you love me baby? 💕</p>
+            <div style="margin: 30px 0;">
+                <iframe src="https://media.tenor.com/xAd6L2OIwUUAAAAM/kiss-video-love-you.gif" width="210" height="210" frameBorder="0" class="giphy-embed" allowFullScreen style="border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);"></iframe>
+            </div>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="handleQuestion1Yes()">Yes</button>
+                <button class="btn btn-no" id="noBtn1" onmouseenter="escapeButton(this)" onclick="escapeButton(this)">No</button>
+            </div>
+        </div>
+
+        <div class="question-section" id="question2">
+            <p class="question">Sachi mai baby…? 💖</p>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="handleQuestion2Yes()">Yes</button>
+                <button class="btn btn-no" id="noBtn2" onmouseenter="escapeButton(this)" onclick="escapeButton(this)">No</button>
+            </div>
+        </div>
+
+        <!-- MCQ Question 1 -->
+        <div class="question-section" id="mcq1">
+            <p class="question">Jab tum meri aankho mein dekho, dil ka kya hota hai? 😍</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ1('a')">A) Dil dhadak-dhadak karta hai 💓</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ1('b')">B) Bass tum dikhti ho, baki sab bhool jate ho ✨</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ1('c')">C) Ek hi pal mein saari zindagi dikh jaati hai 🥰</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ1('d')">D) Sab kuch ho jaata hai 💕</button>
+            </div>
+        </div>
+
+        <!-- MCQ Question 2 -->
+        <div class="question-section" id="mcq2">
+            <p class="question">Meri jaan, tum mere liye kya ho? 🌹</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ2('a')">A) Meri swapno ki rasmi 💫</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ2('b')">B) Mera chhupa hua pyaar jo ab ujagr hua 🔥</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ2('c')">C) Meri zindagi ka sabse khubsuurat sapna 💖</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ2('d')">D) Meri har saans, har dhadkan ❤️</button>
+            </div>
+        </div>
+
+        <!-- MCQ Question 3 -->
+        <div class="question-section" id="mcq3">
+            <p class="question">Tum chale jaao toh mera dil kaisa feel karega? 💔</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ3('a')">A) Adhoora, betaab, akela 😢</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ3('b')">B) Jaise koi cheez chini ho gyi 🥺</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ3('c')">C) Jaise raat mein chaand chhup ho gya ☁️</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white;" onclick="handleMCQ3('d')">D) Bilkul bekhayal 🌪️</button>
+            </div>
+        </div>
+
+        <!-- Reaction Section -->
+        <div class="reaction-section" id="reactionSection">
+            <p class="reaction-text" id="reactionText">Ye sunkar khush ho gaya 🥹❤️</p>
+        </div>
+    </div>
+
+    <!-- Love Letter Section -->
+    <div class="letter-section" id="letterSection">
+        <h2 class="letter-heading">To my baby Diya 💖</h2>
+        <div class="letter-content" id="letterContent"></div>
+        <p class="letter-signature">— From Jeesu</p>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control">
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script>
+        // Typing animation for main heading
+        const heading = "Happy Rose Day Diya my bachhaa 🌹❤️";
+        let headingIndex = 0;
+        const headingElement = document.getElementById('mainHeading');
+        const subtitleElement = document.getElementById('subtitle');
+
+        function typeHeading() {
+            if (headingIndex < heading.length) {
+                headingElement.textContent += heading[headingIndex];
+                headingIndex++;
+                setTimeout(typeHeading, 100);
+            } else {
+                headingElement.classList.remove('typing');
+                setTimeout(() => {
+                    subtitleElement.style.display = 'block';
+                    setTimeout(() => {
+                        showQuestion1();
+                    }, 1000);
+                }, 500);
+            }
+        }
+
+        // Show first question
+        function showQuestion1() {
+            document.getElementById('question1').classList.add('active');
+        }
+
+        // Handle question 1 yes
+        function handleQuestion1Yes() {
+            document.getElementById('question1').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('question2').classList.add('active');
+            }, 500);
+        }
+
+        // Handle question 2 yes
+        function handleQuestion2Yes() {
+            document.getElementById('question2').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('mcq1').classList.add('active');
+            }, 500);
+        }
+
+        // Handle MCQ questions
+        function handleMCQ1(answer) {
+            document.getElementById('mcq1').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('mcq2').classList.add('active');
+            }, 500);
+        }
+
+        function handleMCQ2(answer) {
+            document.getElementById('mcq2').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('mcq3').classList.add('active');
+            }, 500);
+        }
+
+        function handleMCQ3(answer) {
+            document.getElementById('mcq3').classList.remove('active');
+            setTimeout(() => {
+                showReaction();
+            }, 500);
+        }
+
+        // Show reaction
+        function showReaction() {
+            document.getElementById('reactionSection').classList.add('active');
+            createHeartBurst();
+            
+            setTimeout(() => {
+                showLoverLetter();
+            }, 3000);
+        }
+
+        // Create heart burst animation
+        function createHeartBurst() {
+            const container = document.getElementById('reactionSection');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                heart.textContent = i % 2 === 0 ? '❤️' : '🌹';
+                
+                const angle = (i / 20) * Math.PI * 2;
+                const distance = 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--tx', `${tx}px`);
+                heart.style.setProperty('--ty', `${ty}px`);
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.animation = `burst 1.5s ease-out forwards`;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // Escape button function
+        function escapeButton(btn) {
+            if (btn.style.position !== 'absolute') {
+                btn.style.position = 'fixed';
+            }
+            
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transition = 'all 0.3s ease';
+        }
+
+        // Show love letter
+        function showLoverLetter() {
+            document.body.classList.add('letter-mode');
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('letterSection').classList.add('active');
+            
+            const letterContent = `Diya, my love,
+
+As I sit here, thinking about you, my heart overflows with emotions that are hard to put into words. But I'll try, because you deserve to know exactly how much you mean to me.
+
+From the very first moment our paths crossed, you became my constant, my reason to smile, my dream made real. Every single day with you is a blessing I never take for granted. You've painted my world with colors I didn't even know existed.
+
+I promise you, Diya, that I will always be here for you. Through every storm, every doubt, every challenge life throws our way—I will stand beside you. I will protect your heart like it's my most precious treasure. I will listen to your worries, celebrate your victories, and hold your hand through it all.
+
+You inspire me to be a better person. Your strength, your kindness, your beautiful soul—they make me want to be worthy of your love. I see forever in your eyes, and I'm committed to building that future with you, one moment at a time.
+
+Trust in me, darling. Trust that my love for you is unconditional, unwavering, and eternal. I love not just who you are today, but who you're becoming. I love your dreams as much as my own. I love the way you laugh, the way you care, the way you light up my entire world.
+
+You are my greatest adventure, my sweetest home, my forever. I promise to cherish you, to support you, to love you fiercely and gently, for all the days of my life.
+
+Happy Rose Day, my beautiful Diya. You are my rose, my love, my everything.`;
+
+            const lines = letterContent.split('\n');
+            let lineIndex = 0;
+
+            function typeLetterLine() {
+                if (lineIndex < lines.length) {
+                    const lineDiv = document.createElement('div');
+                    lineDiv.className = 'letter-line';
+                    lineDiv.textContent = lines[lineIndex];
+                    document.getElementById('letterContent').appendChild(lineDiv);
+                    
+                    lineIndex++;
+                    setTimeout(typeLetterLine, 200);
+                } else {
+                    // Add signature animation
+                    setTimeout(() => {
+                        document.querySelector('.letter-signature').style.animation = 'fadeInUp 1s ease';
+                    }, 500);
+                }
+            }
+
+            setTimeout(() => {
+                typeLetterLine();
+            }, 500);
+        }
+
+        // Music control
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            
+            if (audio.paused) {
+                audio.play().catch(e => console.log('Audio play failed:', e));
+                btn.classList.add('playing');
+            } else {
+                audio.pause();
+                btn.classList.remove('playing');
+            }
+        }
+
+        // Create floating emojis
+        function createFloatingEmojis() {
+            const container = document.getElementById('floatingContainer');
+            const emojis = ['🌹', '❤️', '💕', '💖', '✨'];
+            
+            for (let i = 0; i < 15; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.top = Math.random() * 100 + '%';
+                emoji.style.animationDelay = Math.random() * 2 + 's';
+                emoji.style.animationDuration = (4 + Math.random() * 3) + 's';
+                
+                container.appendChild(emoji);
+            }
+        }
+
+        // Initialize
+        createFloatingEmojis();
+        typeHeading();
+
+        // Handle window resize for escaped buttons
+        window.addEventListener('resize', () => {
+            const btn1 = document.getElementById('noBtn1');
+            const btn2 = document.getElementById('noBtn2');
+            
+            if (btn1.style.position === 'fixed') {
+                btn1.style.left = Math.min(parseInt(btn1.style.left), window.innerWidth - btn1.offsetWidth - 20) + 'px';
+                btn1.style.top = Math.min(parseInt(btn1.style.top), window.innerHeight - btn1.offsetHeight - 20) + 'px';
+            }
+            
+            if (btn2.style.position === 'fixed') {
+                btn2.style.left = Math.min(parseInt(btn2.style.left), window.innerWidth - btn2.offsetWidth - 20) + 'px';
+                btn2.style.top = Math.min(parseInt(btn2.style.top), window.innerHeight - btn2.offsetHeight - 20) + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
